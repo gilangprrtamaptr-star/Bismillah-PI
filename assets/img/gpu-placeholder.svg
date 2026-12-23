@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360" width="640" height="360">
+  <defs>
+    <linearGradient id="bgGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0b1120"/>
+      <stop offset="100%" stop-color="#172036"/>
+    </linearGradient>
+    <linearGradient id="accentGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#3b82f6"/>
+      <stop offset="100%" stop-color="#8b5cf6"/>
+    </linearGradient>
+  </defs>
+  <rect width="640" height="360" fill="url(#bgGrad)"/>
+  <g opacity="0.15" stroke="#60a5fa" stroke-width="1">
+    <line x1="0" y1="60" x2="640" y2="60"/>
+    <line x1="0" y1="180" x2="640" y2="180"/>
+    <line x1="0" y1="300" x2="640" y2="300"/>
+    <line x1="160" y1="0" x2="160" y2="360"/>
+    <line x1="480" y1="0" x2="480" y2="360"/>
+  </g>
+  <!-- GPU Shroud -->
+  <rect x="130" y="95" width="380" height="150" rx="18" fill="#1e293b" stroke="url(#accentGrad)" stroke-width="3"/>
+  <rect x="150" y="112" width="340" height="116" rx="12" fill="#0f172a"/>
+  <!-- Dual Fans -->
+  <circle cx="240" cy="170" r="46" fill="#1e293b" stroke="#3b82f6" stroke-width="2.5"/>
+  <circle cx="240" cy="170" r="14" fill="url(#accentGrad)"/>
+  <circle cx="400" cy="170" r="46" fill="#1e293b" stroke="#8b5cf6" stroke-width="2.5"/>
+  <circle cx="400" cy="170" r="14" fill="url(#accentGrad)"/>
+  <!-- PCIe Connector -->
+  <rect x="185" y="245" width="160" height="14" rx="3" fill="#eab308"/>
+  <text x="320" y="298" text-anchor="middle" fill="#94a3b8" font-family="sans-serif" font-size="16" font-weight="600" letter-spacing="2">GRAPHICS CARD</text>
+</svg>

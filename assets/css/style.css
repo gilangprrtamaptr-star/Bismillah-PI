@@ -1,0 +1,566 @@
+/* ==========================================================================
+   TAMAGPU: Carbon Graphite & Hardware Amber Theme
+   Industrial PC Hardware / Benchmark Utility Aesthetic (Zero AI Blue/Purple)
+   ========================================================================== */
+
+:root {
+    --bg-primary: #101012;
+    --bg-secondary: #141417;
+    --bg-card: #18181b;
+    --bg-card-hover: #202024;
+    --border-subtle: #2b2b31;
+    --border-strong: #3f3f46;
+    --accent-primary: #c2410c;
+    --accent-hover: #9a3412;
+    --accent-bright: #fb923c;
+    --accent-bar: #ea580c;
+    --text-primary: #f4f4f5;
+    --text-muted: #a1a1aa;
+    --text-subtle: #a1a1aa;
+    --sidebar-width: 248px;
+    --radius-card: 6px;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body.bg-app {
+    font-family: 'Barlow', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    background-color: var(--bg-primary);
+    color: var(--text-primary);
+    min-height: 100vh;
+    overflow-x: hidden;
+    -webkit-font-smoothing: antialiased;
+    font-size: 0.96rem;
+}
+
+.text-muted {
+    color: var(--text-muted) !important;
+}
+
+.font-mono {
+    font-family: 'IBM Plex Mono', monospace;
+    font-variant-numeric: tabular-nums;
+}
+
+.text-accent {
+    color: var(--accent-bright) !important;
+}
+
+/* Override Bootstrap primary links/buttons cleanly to match hardware amber */
+.btn-outline-primary {
+    color: var(--accent-bright);
+    border-color: var(--accent-primary);
+}
+.btn-outline-primary:hover,
+.btn-outline-primary:focus {
+    background-color: var(--accent-primary);
+    border-color: var(--accent-primary);
+    color: #fff;
+}
+
+/* ---------- Accessibility Base Layer (R-32 & R-39) ---------- */
+a[href],
+button:not(:disabled),
+summary,
+select:not(:disabled),
+label[for],
+input[type="range"]:not(:disabled),
+input[type="checkbox"]:not(:disabled),
+input[type="radio"]:not(:disabled),
+[role="button"]:not([aria-disabled="true"]) {
+    cursor: pointer;
+}
+
+button:disabled,
+input:disabled,
+select:disabled,
+textarea:disabled,
+[aria-disabled="true"] {
+    cursor: not-allowed;
+}
+
+:focus-visible {
+    outline: 2px solid var(--accent-bright);
+    outline-offset: 2px;
+}
+
+.skip-link {
+    position: absolute;
+    top: -100px;
+    left: 1rem;
+    z-index: 2000;
+    padding: 0.6rem 1rem;
+    background: var(--accent-primary);
+    color: #fff;
+    border-radius: 4px;
+    font-weight: 600;
+    text-decoration: none;
+}
+
+.skip-link:focus {
+    top: 1rem;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+    }
+}
+
+/* ---------- Layout Wrapper & Responsive Sidebar ---------- */
+.app-wrapper {
+    display: flex;
+    min-height: 100vh;
+}
+
+.app-sidebar {
+    width: var(--sidebar-width);
+    background: var(--bg-secondary);
+    border-right: 1px solid var(--border-subtle);
+    display: flex;
+    flex-direction: column;
+    position: fixed;
+    top: 0;
+    left: 0;
+    bottom: 0;
+    z-index: 1045;
+    transition: transform 0.2s ease;
+}
+
+.sidebar-brand {
+    padding: 1rem 1.15rem;
+    border-bottom: 1px solid var(--border-subtle);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.brand-icon {
+    width: 34px;
+    height: 34px;
+    border-radius: 4px;
+    background: var(--accent-primary);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #fff;
+    font-size: 1.1rem;
+    flex-shrink: 0;
+}
+
+.brand-title {
+    font-weight: 800;
+    font-size: 1.1rem;
+    letter-spacing: 0.06em;
+    color: #fff;
+    line-height: 1.05;
+}
+
+.brand-subtitle {
+    font-size: 0.72rem;
+    color: var(--text-muted);
+    letter-spacing: 0.02em;
+}
+
+.sidebar-menu {
+    flex: 1;
+    overflow-y: auto;
+    padding: 1rem 0.75rem;
+}
+
+.menu-label {
+    font-size: 0.68rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--text-subtle);
+    padding: 0 0.75rem;
+    margin-bottom: 0.4rem;
+}
+
+.app-sidebar .nav-link {
+    display: flex;
+    align-items: center;
+    gap: 0.7rem;
+    min-height: 44px;
+    padding: 0.5rem 0.8rem;
+    border-radius: 4px;
+    color: #d4d4d8;
+    font-weight: 500;
+    font-size: 0.92rem;
+    transition: background-color 0.14s ease, color 0.14s ease;
+}
+
+.app-sidebar .nav-link i {
+    font-size: 1rem;
+    color: var(--text-muted);
+}
+
+.app-sidebar .nav-link:hover {
+    background: #222226;
+    color: #fff;
+}
+
+.app-sidebar .nav-link:hover i {
+    color: var(--accent-bright);
+}
+
+.app-sidebar .nav-link.active {
+    background: #241913;
+    border: 1px solid rgba(234, 88, 12, 0.45);
+    color: #fff;
+    font-weight: 700;
+}
+
+.app-sidebar .nav-link.active i {
+    color: var(--accent-bright);
+}
+
+.sidebar-footer {
+    padding: 0.95rem 1.1rem;
+    border-top: 1px solid var(--border-subtle);
+    background: #0d0d0f;
+}
+
+.admin-pill {
+    display: flex;
+    align-items: center;
+    gap: 0.65rem;
+}
+
+.admin-avatar {
+    width: 34px;
+    height: 34px;
+    border-radius: 4px;
+    background: #27272a;
+    border: 1px solid var(--border-strong);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--accent-bright);
+    flex-shrink: 0;
+}
+
+.app-main {
+    flex: 1;
+    margin-left: var(--sidebar-width);
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+}
+
+.app-topbar {
+    height: 62px;
+    padding: 0 1.5rem;
+    background: var(--bg-secondary);
+    border-bottom: 1px solid var(--border-subtle);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    position: sticky;
+    top: 0;
+    z-index: 1020;
+}
+
+.btn-icon {
+    width: 44px;
+    height: 44px;
+    border-radius: 4px;
+    background: var(--bg-card);
+    border: 1px solid var(--border-strong);
+    color: var(--text-primary);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.btn-icon:hover {
+    background: var(--bg-card-hover);
+    color: #fff;
+}
+
+.app-content {
+    flex: 1;
+    padding: 1.5rem;
+}
+
+.app-footer {
+    padding: 0.9rem 1.5rem;
+    border-top: 1px solid var(--border-subtle);
+    background: var(--bg-secondary);
+}
+
+.sidebar-backdrop {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.7);
+    z-index: 1040;
+}
+
+@media (max-width: 991.98px) {
+    .app-sidebar {
+        transform: translateX(-100%);
+    }
+    .app-sidebar.show {
+        transform: translateX(0);
+    }
+    .sidebar-backdrop.show {
+        display: block;
+    }
+    .app-main {
+        margin-left: 0;
+    }
+    .app-content {
+        padding: 1rem;
+    }
+}
+
+/* ---------- Cards & Hardware Surfaces ---------- */
+.tech-card {
+    background: var(--bg-card);
+    border: 1px solid var(--border-subtle);
+    border-radius: var(--radius-card);
+}
+
+.tech-card-hover:hover {
+    border-color: var(--border-strong);
+    background: var(--bg-card-hover);
+}
+
+.stat-card {
+    background: var(--bg-card);
+    border: 1px solid var(--border-subtle);
+    border-radius: var(--radius-card);
+    padding: 1.15rem;
+}
+
+.stat-icon {
+    width: 42px;
+    height: 42px;
+    border-radius: 4px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.2rem;
+    flex-shrink: 0;
+}
+
+.winner-card {
+    background: #1b1715;
+    border: 1px solid #6b3419;
+    border-radius: var(--radius-card);
+}
+
+/* Spec sheet horizontal strip for Landing #1 Unit */
+.spec-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    border-top: 1px solid var(--border-subtle);
+    border-bottom: 1px solid var(--border-subtle);
+}
+
+.spec-cell {
+    padding: 0.75rem 0.9rem;
+    border-right: 1px solid var(--border-subtle);
+}
+
+.spec-cell:last-child {
+    border-right: none;
+}
+
+@media (max-width: 575.98px) {
+    .spec-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+    .spec-cell:nth-child(2) {
+        border-right: none;
+    }
+    .spec-cell:nth-child(1),
+    .spec-cell:nth-child(2) {
+        border-bottom: 1px solid var(--border-subtle);
+    }
+}
+
+/* Mini Horizontal Benchmark Bars */
+.meter-track {
+    height: 6px;
+    width: 100%;
+    min-width: 64px;
+    background: #27272a;
+    border-radius: 2px;
+    overflow: hidden;
+}
+
+.meter-fill {
+    height: 100%;
+    background: var(--accent-bar);
+    border-radius: 2px;
+}
+
+.meter-fill-neutral {
+    height: 100%;
+    background: #71717a;
+    border-radius: 2px;
+}
+
+/* ---------- Buttons & Ranks ---------- */
+.btn-glow {
+    background-color: var(--accent-primary);
+    border: 1px solid #ea580c;
+    color: #fff;
+    font-weight: 600;
+    border-radius: 4px;
+    transition: background-color 0.14s ease;
+}
+
+.btn-glow:hover {
+    background-color: var(--accent-hover);
+    border-color: var(--accent-bright);
+    color: #fff;
+}
+
+.btn-glow:active {
+    background-color: #7c2d12;
+    color: #fff;
+}
+
+.btn-glow:disabled {
+    background-color: #27272a;
+    border-color: #3f3f46;
+    color: #a1a1aa;
+}
+
+.rank-badge {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 30px;
+    height: 28px;
+    border-radius: 3px;
+    font-weight: 700;
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 0.8rem;
+    flex-shrink: 0;
+}
+
+.rank-1 {
+    background: #ea580c;
+    color: #fff;
+}
+
+.rank-2 {
+    background: #e4e4e7;
+    color: #101012;
+}
+
+.rank-3 {
+    background: #a16207;
+    color: #fff;
+}
+
+.rank-other {
+    background: #27272a;
+    color: #e4e4e7;
+    border: 1px solid var(--border-strong);
+}
+
+/* Brand chips */
+.brand-nvidia {
+    color: #4ade80;
+    font-weight: 600;
+    font-size: 0.78rem;
+    letter-spacing: 0.03em;
+}
+
+.brand-amd {
+    color: #f87171;
+    font-weight: 600;
+    font-size: 0.78rem;
+    letter-spacing: 0.03em;
+}
+
+/* ---------- Tables ---------- */
+.table-tech {
+    --bs-table-bg: transparent;
+    --bs-table-color: var(--text-primary);
+    --bs-table-border-color: var(--border-subtle);
+    --bs-table-hover-bg: rgba(255, 255, 255, 0.035);
+}
+
+.table-tech thead th {
+    background: #121215;
+    color: #d4d4d8;
+    font-size: 0.73rem;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    font-weight: 700;
+    border-bottom: 1px solid var(--border-strong);
+    padding: 0.75rem 0.9rem;
+    white-space: nowrap;
+}
+
+.table-tech tbody td {
+    padding: 0.72rem 0.9rem;
+    vertical-align: middle;
+}
+
+/* ---------- GPU Thumbnails (Reserved Aspect Ratio, R-40) ---------- */
+.gpu-thumb {
+    width: 68px;
+    height: 44px;
+    aspect-ratio: 16 / 10;
+    object-fit: cover;
+    border-radius: 3px;
+    background: #0b0b0c;
+    border: 1px solid var(--border-subtle);
+    flex-shrink: 0;
+}
+
+.gpu-card-img {
+    width: 100%;
+    height: auto;
+    aspect-ratio: 16 / 9;
+    object-fit: cover;
+    border-radius: 4px;
+    background: #0b0b0c;
+    border: 1px solid var(--border-subtle);
+    display: block;
+}
+
+/* ---------- Custom Range Sliders ---------- */
+.form-range.tech-range::-webkit-slider-runnable-track {
+    background: #27272a;
+}
+.form-range.tech-range::-webkit-slider-thumb {
+    background: var(--accent-bar);
+    border: 1px solid #fdba74;
+}
+.form-range.tech-range::-moz-range-thumb {
+    background: var(--accent-bar);
+    border: 1px solid #fdba74;
+}
+
+/* ---------- Form Controls ---------- */
+.form-control, .form-select {
+    background-color: #101012;
+    border-color: var(--border-strong);
+    color: var(--text-primary);
+    border-radius: 4px;
+}
+
+.form-control::placeholder {
+    color: #a1a1aa;
+}
+
+.form-control:focus, .form-select:focus {
+    background-color: #121215;
+    border-color: var(--accent-bright);
+    box-shadow: 0 0 0 0.16rem rgba(234, 88, 12, 0.25);
+    color: #fff;
+}
